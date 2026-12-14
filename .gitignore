@@ -1,3 +1,6 @@
+# Cloudflare Wrangler
+/.wrangler
+
 # Nestjs specific
 /dist
 /node_modules
