@@ -33,46 +33,6 @@ pnpm deploy     # 部署到 Cloudflare Workers
   }
 }
 ```
-
-### 认证相关 curl 示例
-
-```sh
-# 1. 当前无需认证头，直接调用接口（占位中间件直接放行）
-curl -X POST http://localhost:8787/api/categories \
-  -H 'Content-Type: application/json' \
-  -d '{}'
-
-# 2. 携带 Bearer Token 调用（当前占位中间件不校验，同样直接放行）
-curl -X POST http://localhost:8787/api/categories \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer test-token' \
-  -d '{}'
-
-# 3. 携带 API Key 请求头调用（当前占位中间件不校验，同样直接放行）
-curl -X POST http://localhost:8787/api/categories \
-  -H 'Content-Type: application/json' \
-  -H 'X-API-Key: test-api-key' \
-  -d '{}'
-
-# 4. 带认证头调用业务接口示例
-curl -X POST http://localhost:8787/api/app \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer test-token' \
-  -d '{"appId":"com.google.android.apps.translate","lang":"en","country":"us"}'
-
-# 5. 批量应用接口带认证头示例
-curl -X POST http://localhost:8787/api/apps \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer test-token' \
-  -d '{"appIds":["com.whatsapp","com.spotify.music"],"concurrency":5}'
-
-# 6. 当前使用错误凭证仍会放行（返回 200），启用认证后此类请求可返回 401 Unauthorized
-curl -X POST http://localhost:8787/api/categories \
-  -H 'Content-Type: application/json' \
-  -H 'Authorization: Bearer invalid-token' \
-  -d '{}'
-```
-
 > 后续启用认证后，调用方只需在每次请求头中携带凭证，例如：`-H 'Authorization: Bearer <token>'` 或 `-H 'X-API-Key: <api-key>'`。
 
 ## 接口
